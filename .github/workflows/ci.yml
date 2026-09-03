@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential cmake ninja-build \
+            libcurl4-openssl-dev libssl-dev libsqlite3-dev \
+            qt6-base-dev qt6-declarative-dev qt6-svg-dev qt6-tools-dev \
+            libgl1-mesa-dev libxkbcommon-dev libfontconfig1-dev \
+            libfreetype6-dev pkg-config
+
+      - name: Configure
+        run: |
+          cmake -B build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DPERPLEXICA_BUILD_TESTS=ON
+
+      - name: Build
+        run: cmake --build build -j$(nproc)
+
+      - name: Test
+        run: ctest --test-dir build --output-on-failure -j$(nproc)
+
+      - name: Size check (30 MB budget)
+        run: |
+          find build -type f \( -name perplexica_server -o -name perplexica_ui \) -exec ls -lh {} \;
+          SIZE=$(stat -c%s build/packages/server/perplexica_server 2>/dev/null || echo 0)
+          echo "Server binary: $SIZE bytes"
+          if [ "$SIZE" -gt 31457280 ]; then
+            echo "ERROR: binary exceeds 30 MB budget"
+            exit 1
+          fi
