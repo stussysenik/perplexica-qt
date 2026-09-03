@@ -1,0 +1,4 @@
+The user asked: "{{question}}"
+
+Generate 3 related follow-up questions that dig deeper into this topic.
+Return ONLY a JSON array of strings, no markdown, no explanation.

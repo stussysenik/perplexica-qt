@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Provider definition",
+  "description": "Describes an AI provider so the transpiler can generate its C++ stub.",
+  "type": "object",
+  "required": ["name", "providerId", "endpoint", "authHeader"],
+  "properties": {
+    "name": { "type": "string", "description": "Human-readable name" },
+    "providerId": { "type": "string", "description": "Enum value (e.g. 'openai')" },
+    "endpoint": { "type": "string", "description": "Default API base URL" },
+    "authHeader": { "type": "string", "description": "Authorization header format" },
+    "envKey": { "type": "string", "description": "Environment variable for API key" },
+    "streamFormat": {
+      "type": "string",
+      "enum": ["sse", "ndjson"],
+      "description": "Streaming wire format"
+    },
+    "chatPath": { "type": "string", "description": "Path appended to endpoint for chat" },
+    "extraHeaders": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    }
+  }
+}

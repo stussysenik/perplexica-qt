@@ -1,0 +1,6 @@
+Based on the following search context, generate 3-5 relevant follow-up questions that would help the user explore the topic further.
+
+## Search Context
+{{context}}
+
+Generate concise, natural follow-up questions. Return as a JSON array of strings.

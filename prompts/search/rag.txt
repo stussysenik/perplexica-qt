@@ -1,0 +1,9 @@
+Given the following context and question, provide a comprehensive answer using only the provided information.
+
+## Context
+{{context}}
+
+## Question
+{{question}}
+
+Answer thoroughly using only the context above. Cite sources using [^index^] format.

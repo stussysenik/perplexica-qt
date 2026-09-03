@@ -1,0 +1,10 @@
+{
+  "name": "OpenAI",
+  "providerId": "openai",
+  "endpoint": "https://api.openai.com/v1",
+  "authHeader": "Bearer {key}",
+  "envKey": "OPENAI_API_KEY",
+  "streamFormat": "sse",
+  "chatPath": "/chat/completions",
+  "extraHeaders": {}
+}

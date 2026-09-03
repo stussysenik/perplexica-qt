@@ -1,0 +1,6 @@
+Summarize the following content concisely while preserving key facts and citations.
+
+Content:
+{{content}}
+
+Provide a clear, structured summary that captures the main points.

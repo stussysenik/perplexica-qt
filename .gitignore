@@ -1,0 +1,11 @@
+build/
+build_asan/
+cmake-build-*/
+.idea/
+.vscode/
+*.db
+*.db-shm
+*.db-wal
+compile_commands.json
+.cache/
+*.log

@@ -1,0 +1,9 @@
+{
+  "name": "ChatView",
+  "type": "page",
+  "properties": [
+    { "name": "backend-url", "type": "string" },
+    { "name": "chat-id", "type": "string" }
+  ],
+  "callbacks": ["send-message"]
+}
